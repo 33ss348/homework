@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefas — Configurações</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Barra de navegação -->
+    <nav class="topbar">
+        <span class="topbar-user">
+            <i class="bi bi-person-circle"></i> <span id="user-label"></span>
+        </span>
+        <span class="topbar-actions">
+            <a href="dashboard.html" class="nav-link-item">Tarefas</a>
+            <a href="config.html" class="nav-link-item active">Configurações</a>
+            <button type="button" class="theme-btn" id="theme-btn" aria-label="Alternar tema">
+                <i class="bi bi-moon-fill"></i>
+            </button>
+        </span>
+    </nav>
+
+    <main class="container app">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+
+                <h1 class="title text-center">Configurações</h1>
+
+                <!-- Tema -->
+                <div class="config-item">
+                    <label class="config-label" for="theme-select">Tema</label>
+                    <select id="theme-select" class="form-select config-select">
+                        <option value="light">Claro</option>
+                        <option value="dark">Escuro</option>
+                    </select>
+                </div>
+
+                <!-- Limpar tarefas -->
+                <div class="config-item">
+                    <div>
+                        <span class="config-label">Limpar tarefas</span>
+                        <small class="config-hint">Remove todas as suas tarefas.</small>
+                    </div>
+                    <button class="btn config-btn" id="clear-tasks">
+                        <i class="bi bi-trash"></i> Limpar
+                    </button>
+                </div>
+
+                <!-- Sair -->
+                <div class="config-item">
+                    <div>
+                        <span class="config-label">Sair da conta</span>
+                        <small class="config-hint">Encerra a sessão atual.</small>
+                    </div>
+                    <button class="btn config-btn" id="logout-btn">
+                        <i class="bi bi-box-arrow-right"></i> Sair
+                    </button>
+                </div>
+
+                <!-- Apagar conta -->
+                <div class="config-item danger">
+                    <div>
+                        <span class="config-label">Apagar conta</span>
+                        <small class="config-hint">Remove sua conta e tarefas para sempre.</small>
+                    </div>
+                    <button class="btn config-btn danger-btn" id="delete-account">
+                        <i class="bi bi-exclamation-triangle"></i> Apagar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Camadas (ordem importa): dados → auth → tema → tela -->
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/config.js"></script>
+</body>
+</html>
